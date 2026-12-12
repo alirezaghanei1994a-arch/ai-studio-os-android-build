@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>AI Studio OS | استودیو محتوای اندروید</title>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-panel: #111827;
+      --bg-card: #161f33;
+      --border: #283548;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Tahoma, sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); line-height: 1.65; padding: 16px; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    header {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+    }
+    .title { font-size: 1.15rem; font-weight: 800; }
+    .sub { font-size: 0.82rem; color: var(--text-muted); }
+    .pill { padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid rgba(16,185,129,0.35); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { background: var(--bg-panel); color: var(--text-muted); border: 1px solid var(--border); padding: 9px 15px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.88rem; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .panel { display: none; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+    .panel.active { display: block; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+    input, select, textarea { width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; }
+    .btn { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+    .btn-emerald { background: var(--emerald); color: #042f2e; }
+    .btn-cyan { background: var(--cyan); color: #042f2e; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .stat span { display: block; font-size: 0.78rem; color: var(--text-muted); }
+    .stat strong { font-size: 1.3rem; }
+    .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: rgba(99,102,241,0.18); color: #a5b4fc; }
+    .log { background: #05080f; border: 1px solid var(--border); border-radius: 10px; padding: 12px; max-height: 220px; overflow-y: auto; font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; }
+    pre { background: var(--bg-main); border: 1px solid var(--border); border-radius: 10px; padding: 14px; white-space: pre-wrap; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="title">🤖 AI Studio OS — نسخه اندروید و PWA</div>
+      <div class="sub">تولید محتوا، تقویم هفتگی، تحلیل نرخ تعامل (ER%) و بهینه‌سازی ایجنت استراتژیست</div>
+    </div>
+    <span class="pill" id="pwaPill">📱 آماده اجرا روی اندروید</span>
+  </header>
+
+  <div class="stats" id="statsBox"></div>
+
+  <div class="tabs" id="tabBar">
+    <button class="tab-btn active" data-p="cmd">🚀 تولید محتوا</button>
+    <button class="tab-btn" data-p="cal">📅 تقویم و قوانین</button>
+    <button class="tab-btn" data-p="ana">📊 تحلیل و بهینه‌سازی</button>
+    <button class="tab-btn" data-p="arc">📦 آرشیو خروجی‌ها</button>
+  </div>
+
+  <section class="panel active" id="p-cmd">
+    <div class="row">
+      <div>
+        <label>موضوع محتوا</label>
+        <input id="topicInp" placeholder="مثلاً: خودکارسازی تولید محتوا با ایجنت‌های هوشمند" />
+      </div>
+      <div>
+        <label>پلتفرم</label>
+        <select id="platSel">
+          <option>یوتیوب (ویدیو بلند)</option>
+          <option>اینستاگرام (ریلز ۶۰ ثانیه‌ای)</option>
+          <option>پادکست صوتی / تصویری</option>
+          <option>تیک‌تاک / یوتیوب شورتس</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+      <button class="btn" onclick="createContent()">⚡ تولید پکیج ۶بخشی توسط ایجنت‌ها</button>
+      <button class="btn btn-cyan" onclick="runWeekBatch()">📅 تولید خودکار کل هفته</button>
+    </div>
+    <div class="log" id="logBox"></div>
+  </section>
+
+  <section class="panel" id="p-cal">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <strong>قوانین هفتگی ایجنت‌ها</strong>
+      <button class="btn btn-emerald" onclick="optimizeRules()">🧠 بهینه‌سازی قوانین هفته بعد</button>
+    </div>
+    <div class="list" id="rulesList"></div>
+  </section>
+
+  <section class="panel" id="p-ana">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <strong>تحلیل عملکرد و نرخ تعامل (ER%)</strong>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="simMetrics()">🎲 شبیه‌سازی آمار هفته</button>
+        <button class="btn btn-emerald" onclick="optimizeRules()">🧠 بهینه‌سازی استراتژیست</button>
+      </div>
+    </div>
+    <div class="list" id="metricsList"></div>
+  </section>
+
+  <section class="panel" id="p-arc">
+    <div class="list" id="archiveList"></div>
+    <pre id="inspectorBox" style="margin-top:14px;">یک محتوا را انتخاب کنید تا خروجی کامل آن نمایش داده شود.</pre>
+  </section>
+</div>
+
+<script>
+  const KEY = 'ai_studio_android_v1';
+  const DAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+  const NF = new Intl.NumberFormat('fa-IR');
+
+  const initState = {
+    rules: [
+      { id: 'r1', day: 0, time: '18:00', platform: 'یوتیوب (ویدیو بلند)', pillar: 'آموزش ساخت ایجنت AI', active: true },
+      { id: 'r2', day: 2, time: '20:30', platform: 'اینستاگرام (ریلز ۶۰ ثانیه‌ای)', pillar: 'معرفی ابزارهای سریع AI', active: true },
+      { id: 'r3', day: 4, time: '19:00', platform: 'پادکست صوتی / تصویری', pillar: 'تحلیل اقتصاد هوش مصنوعی', active: true }
+    ],
+    items: [
+      {
+        id: 'c1',
+        topic: 'آینده استودیوهای تولید محتوا با ایجنت‌های مستقل',
+        platform: 'یوتیوب (ویدیو بلند)',
+        views: 18500,
+        engagements: 1665,
+        script: '🎯 هوک ۳ ثانیه‌ای: تا سال آینده ۶ ایجنت مستقل کار یک تیم کامل را انجام می‌دهند.
+📝 سناریو: معرفی معماری چندایجنتی، زمان‌بندی هفتگی و بررسی نرخ تعامل.
+📈 سئو: #هوش_مصنوعی #تولید_محتوا'
+      },
+      {
+        id: 'c2',
+        topic: '۳ ابزار رایگان هوش مصنوعی برای رشد سریع پیج',
+        platform: 'اینستاگرام (ریلز ۶۰ ثانیه‌ای)',
+        views: 31200,
+        engagements: 3900,
+        script: '🎯 هوک ریلز: این ۳ ابزار را ذخیره کن تا در تولید محتوا عقب نمانی!
+✂️ تدوین: کات‌های سریع هر ۳ ثانیه با زیرنویس برجسته.'
+      }
+    ]
+  };
+
+  let db = JSON.parse(localStorage.getItem(KEY) || 'null') || initState;
+
+  function save() {
+    localStorage.setItem(KEY, JSON.stringify(db));
+    render();
+  }
+
+  function log(msg) {
+    const box = document.getElementById('logBox');
+    const div = document.createElement('div');
+    div.textContent = `[${new Date().toLocaleTimeString('fa-IR')}] ${msg}`;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function er(v, e) {
+    return v > 0 ? Number(((e / v) * 100).toFixed(2)) : 0;
+  }
+
+  document.getElementById('tabBar').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p-' + btn.dataset.p).classList.add('active');
+  });
+
+  function createContent(customTopic, customPlat) {
+    const topic = (customTopic || document.getElementById('topicInp').value || '').trim() || 'استراتژی محتوای هوشمند در اندروید';
+    const platform = customPlat || document.getElementById('platSel').value;
+    const views = Math.floor(2000 + Math.random() * 25000);
+    const engagements = Math.max(25, Math.round(views * (0.04 + Math.random() * 0.11)));
+
+    const item = {
+      id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      topic,
+      platform,
+      views,
+      engagements,
+      script: `🎯 استراتژی و هوک: «${topic}» ویژه ${platform}
+📝 سناریو: مقدمه قلاب‌دار، گام‌های عملی و CTA تعاملی
+🖼️ تصویر/کاور: طراحی با کنتراست بالا و تیتر کوتاه
+🎙️ صدا و تدوین: ریتم پویا و زیرنویس خوانا
+📈 سئو و انتشار: بهینه‌شده برای الگوریتم ${platform}`
+    };
+    db.items.unshift(item);
+    log(`محتوای «${topic}» برای ${platform} تولید شد.`);
+    save();
+    inspectItem(item.id);
+  }
+
+  function runWeekBatch() {
+    const activeRules = db.rules.filter(r => r.active);
+    activeRules.forEach(r => createContent(`${r.pillar} (${DAYS[r.day]} - ${r.time})`, r.platform));
+    log(`برنامه هفتگی شامل ${activeRules.length} محتوا اجرا شد.`);
+  }
+
+  function simMetrics() {
+    db.items.forEach(it => {
+      it.views = Math.floor(3000 + Math.random() * 45000);
+      it.engagements = Math.max(20, Math.round(it.views * (0.025 + Math.random() * 0.13)));
+    });
+    log('آمار بازدید و تعامل هفته شبیه‌سازی شد.');
+    save();
+  }
+
+  function optimizeRules() {
+    if (!db.items.length) return;
+    const sorted = [...db.items].sort((a, b) => er(b.views, b.engagements) - er(a.views, a.engagements));
+    const best = sorted[0];
+    db.rules.forEach(r => {
+      if (r.platform === best.platform) {
+        const parts = r.time.split(':');
+        const nh = Math.min(23, (parseInt(parts[0], 10) || 18) + 1);
+        r.time = `${String(nh).padStart(2, '0')}:${parts[1] || '00'}`;
+      }
+    });
+    log(`قوانین هفته بعد بر اساس پلتفرم برتر «${best.platform}» بهینه‌سازی شدند.`);
+    save();
+  }
+
+  function inspectItem(id) {
+    const it = db.items.find(x => x.id === id);
+    if (!it) return;
+    document.getElementById('inspectorBox').textContent =
+      `عنوان: ${it.topic}
+پلتفرم: ${it.platform}
+بازدید: ${NF.format(it.views)} | تعامل: ${NF.format(it.engagements)} | ER: ${er(it.views, it.engagements)}%
+
+${it.script}`;
+  }
+
+  function render() {
+    const totalV = db.items.reduce((s, x) => s + x.views, 0);
+    const totalE = db.items.reduce((s, x) => s + x.engagements, 0);
+    document.getElementById('statsBox').innerHTML = `
+      <div class="stat"><span>تعداد محتوا</span><strong>${NF.format(db.items.length)}</strong></div>
+      <div class="stat"><span>کل بازدید</span><strong>${NF.format(totalV)}</strong></div>
+      <div class="stat"><span>کل تعامل</span><strong>${NF.format(totalE)}</strong></div>
+      <div class="stat"><span>میانگین ER%</span><strong style="color:var(--emerald)">${er(totalV, totalE)}%</strong></div>
+    `;
+
+    document.getElementById('rulesList').innerHTML = db.rules.map(r => `
+      <div class="card">
+        <strong>${DAYS[r.day]} — ساعت ${r.time}</strong>
+        <span class="badge">${r.platform}</span>
+        <div style="font-size:0.85rem; color:var(--text-muted)">${r.pillar}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('metricsList').innerHTML = db.items.map(it => `
+      <div class="card">
+        <strong>${it.topic}</strong>
+        <span class="badge">${it.platform}</span>
+        <div style="font-size:0.82rem; color:var(--text-muted)">
+          بازدید: ${NF.format(it.views)} | تعامل: ${NF.format(it.engagements)} | ER: <strong>${er(it.views, it.engagements)}%</strong>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('archiveList').innerHTML = db.items.map(it => `
+      <div class="card">
+        <strong>${it.topic}</strong>
+        <span class="badge">${it.platform}</span>
+        <button class="btn" onclick="inspectItem('${it.id}')">مشاهده خروجی</button>
+      </div>
+    `).join('');
+  }
+
+  // Manifest + Service Worker for PWA
+  const manifestBlob = new Blob([JSON.stringify({
+    name: 'AI Studio OS',
+    short_name: 'AI Studio',
+    start_url: './',
+    display: 'standalone',
+    dir: 'rtl',
+    lang: 'fa',
+    background_color: '#090d16',
+    theme_color: '#090d16'
+  })], { type: 'application/manifest+json' });
+  const mLink = document.createElement('link');
+  mLink.rel = 'manifest';
+  mLink.href = URL.createObjectURL(manifestBlob);
+  document.head.appendChild(mLink);
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    const swBlob = new Blob([`
+      self.addEventListener('install', e => { self.skipWaiting(); });
+      self.addEventListener('fetch', e => {});
+    `], { type: 'application/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+  }
+
+  render();
+</script>
+</body>
+</html>
